@@ -9,14 +9,28 @@ const {
 
 const authMiddleware = require("../middleware/authMiddleware");
 const authorizeRole = require("../middleware/roleMiddleware");
+const validateStudent = require("../middleware/validateStudent");
 
 const router = express.Router();
 
 router.get("/", authMiddleware, getStudents);
 router.get("/:id", authMiddleware, getStudent);
 
-router.post("/", authMiddleware, authorizeRole("admin"), addStudent);
-router.put("/:id", authMiddleware, authorizeRole("admin"), editStudent);
+router.post(
+  "/",
+  authMiddleware,
+  authorizeRole("admin"),
+  validateStudent,
+  addStudent,
+);
+
+router.put(
+  "/:id",
+  authMiddleware,
+  authorizeRole("admin"),
+  validateStudent,
+  editStudent,
+);
 router.delete("/:id", authMiddleware, authorizeRole("admin"), removeStudent);
 
 module.exports = router;
