@@ -40,6 +40,30 @@ const deleteStudent = (id) => {
 
   return students.splice(index, 1)[0];
 };
+const searchStudents = (filters) => {
+  let result = students;
+
+  if (filters.name) {
+    result = result.filter((student) =>
+      student.name.toLowerCase().includes(filters.name.toLowerCase()),
+    );
+  }
+
+  if (filters.course) {
+    result = result.filter((student) =>
+      student.course.toLowerCase().includes(filters.course.toLowerCase()),
+    );
+  }
+
+  if (filters.status) {
+    result = result.filter(
+      (student) =>
+        student.status.toLowerCase() === filters.status.toLowerCase(),
+    );
+  }
+
+  return result;
+};
 
 module.exports = {
   getAllStudents,
@@ -47,4 +71,5 @@ module.exports = {
   createStudent,
   updateStudent,
   deleteStudent,
+  searchStudents,
 };

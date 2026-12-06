@@ -5,6 +5,7 @@ const {
   addStudent,
   editStudent,
   removeStudent,
+  searchStudentList,
 } = require("../controllers/studentController");
 
 const authMiddleware = require("../middleware/authMiddleware");
@@ -14,6 +15,7 @@ const validateStudent = require("../middleware/validateStudent");
 const router = express.Router();
 
 router.get("/", authMiddleware, getStudents);
+router.get("/search", authMiddleware, searchStudentList);
 router.get("/:id", authMiddleware, getStudent);
 
 router.post(
