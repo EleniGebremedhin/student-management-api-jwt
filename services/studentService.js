@@ -64,6 +64,30 @@ const searchStudents = (filters) => {
 
   return result;
 };
+const getStudentStatistics = () => {
+  const totalStudents = students.length;
+
+  const activeStudents = students.filter(
+    (student) => student.status === "active",
+  ).length;
+
+  const inactiveStudents = students.filter(
+    (student) => student.status === "inactive",
+  ).length;
+
+  const averageGPA =
+    totalStudents === 0
+      ? 0
+      : students.reduce((total, student) => total + student.gpa, 0) /
+        totalStudents;
+
+  return {
+    totalStudents,
+    activeStudents,
+    inactiveStudents,
+    averageGPA: Number(averageGPA.toFixed(2)),
+  };
+};
 
 module.exports = {
   getAllStudents,
@@ -72,4 +96,5 @@ module.exports = {
   updateStudent,
   deleteStudent,
   searchStudents,
+  getStudentStatistics,
 };

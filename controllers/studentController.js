@@ -5,6 +5,7 @@ const {
   updateStudent,
   deleteStudent,
   searchStudents,
+  getStudentStatistics,
 } = require("../services/studentService");
 
 const getStudents = (req, res) => {
@@ -79,7 +80,14 @@ const searchStudentList = (req, res) => {
     students,
   });
 };
+const getStatistics = (req, res) => {
+  const statistics = getStudentStatistics();
 
+  res.status(200).json({
+    success: true,
+    statistics,
+  });
+};
 module.exports = {
   getStudents,
   getStudent,
@@ -87,4 +95,5 @@ module.exports = {
   editStudent,
   removeStudent,
   searchStudentList,
+  getStatistics,
 };

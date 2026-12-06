@@ -6,6 +6,7 @@ const {
   editStudent,
   removeStudent,
   searchStudentList,
+  getStatistics,
 } = require("../controllers/studentController");
 
 const authMiddleware = require("../middleware/authMiddleware");
@@ -16,6 +17,12 @@ const router = express.Router();
 
 router.get("/", authMiddleware, getStudents);
 router.get("/search", authMiddleware, searchStudentList);
+router.get(
+  "/statistics",
+  authMiddleware,
+  authorizeRole("admin"),
+  getStatistics,
+);
 router.get("/:id", authMiddleware, getStudent);
 
 router.post(
