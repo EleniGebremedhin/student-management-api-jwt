@@ -9,6 +9,17 @@ const getStudentById = (id) => {
 };
 
 const createStudent = (studentData) => {
+  const existingStudent = students.find(
+    (student) =>
+      student.email.toLowerCase() === studentData.email.toLowerCase(),
+  );
+
+  if (existingStudent) {
+    const error = new Error("A student with this email already exists.");
+    error.statusCode = 409;
+    throw error;
+  }
+
   const newStudent = {
     id: students.length === 0 ? 1 : students[students.length - 1].id + 1,
     ...studentData,
