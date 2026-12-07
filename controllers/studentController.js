@@ -41,8 +41,7 @@ const addStudent = (req, res) => {
 };
 
 const editStudent = (req, res, next) => {
-  const student = updateStudent(req.params.id, req.body);
-
+  const student = updateStudentService(req.params.id, req.body);
   if (!student) {
     const error = new Error("Student not found");
     error.statusCode = 404;

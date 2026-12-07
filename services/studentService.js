@@ -37,6 +37,20 @@ const updateStudent = (id, studentData) => {
     return null;
   }
 
+  if (studentData.email) {
+    const existingStudent = students.find(
+      (item) =>
+        item.email.toLowerCase() === studentData.email.toLowerCase() &&
+        item.id !== student.id,
+    );
+
+    if (existingStudent) {
+      const error = new Error("A student with this email already exists.");
+      error.statusCode = 409;
+      throw error;
+    }
+  }
+
   Object.assign(student, studentData);
 
   return student;
