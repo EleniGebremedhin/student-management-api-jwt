@@ -21,5 +21,22 @@ const validateRegistration = (req, res, next) => {
 
   next();
 };
+const validateLogin = (req, res, next) => {
+  const { email, password } = req.body;
 
-module.exports = { validateRegistration };
+  if (!email || !password) {
+    const error = new Error("Email and password are required");
+    error.statusCode = 400;
+    return next(error);
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const error = new Error("Please provide a valid email");
+    error.statusCode = 400;
+    return next(error);
+  }
+
+  next();
+};
+
+module.exports = { validateRegistration, validateLogin };
