@@ -2,7 +2,7 @@ const {
   getAllStudents,
   getStudentById,
   createStudent,
-  updateStudent,
+  updateStudent: updateStudentService,
   deleteStudent,
   searchStudents,
   getStudentStatistics,
@@ -56,6 +56,24 @@ const editStudent = (req, res, next) => {
   });
 };
 
+const updateStudentFields = (req, res, next) => {
+  try {
+    const updatedStudent = updateStudentService(req.params.id, req.body);
+
+    if (!updatedStudent) {
+      const error = new Error("Student not found.");
+      error.statusCode = 404;
+      throw error;
+    }
+
+    res.status(200).json({
+      success: true,
+      student: updatedStudent,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 const removeStudent = (req, res, next) => {
   const student = deleteStudent(req.params.id);
 
@@ -96,4 +114,5 @@ module.exports = {
   removeStudent,
   searchStudentList,
   getStatistics,
+  updateStudentFields,
 };

@@ -7,6 +7,7 @@ const {
   removeStudent,
   searchStudentList,
   getStatistics,
+  updateStudentFields,
 } = require("../controllers/studentController");
 
 const authMiddleware = require("../middleware/authMiddleware");
@@ -39,6 +40,12 @@ router.put(
   authorizeRole("admin"),
   validateStudent,
   editStudent,
+);
+router.patch(
+  "/:id",
+  authMiddleware,
+  authorizeRole("admin"),
+  updateStudentFields,
 );
 router.delete("/:id", authMiddleware, authorizeRole("admin"), removeStudent);
 
