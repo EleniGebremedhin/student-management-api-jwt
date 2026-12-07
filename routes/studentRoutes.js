@@ -16,14 +16,15 @@ const validateStudent = require("../middleware/validateStudent");
 
 const router = express.Router();
 
-router.get("/", authMiddleware, getStudents);
+router.get("/", authMiddleware, (req, res, next) => {
+  if (Object.keys(req.query).length > 0) {
+    return searchStudentList(req, res, next);
+  }
+
+  getStudents(req, res, next);
+});
 router.get("/search", authMiddleware, searchStudentList);
-router.get(
-  "/statistics",
-  authMiddleware,
-  authorizeRole("admin"),
-  getStatistics,
-);
+router.get("/stats", authMiddleware, authorizeRole("admin"), getStatistics);
 router.get("/:id", authMiddleware, getStudent);
 
 router.post(
