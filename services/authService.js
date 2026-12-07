@@ -61,5 +61,33 @@ const loginUser = async (email, password) => {
     token,
   };
 };
+const seedAdmin = async () => {
+  const { ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
 
-module.exports = { registerUser, loginUser };
+  if (!ADMIN_NAME || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
+    throw new Error("Admin environment variables are required.");
+  }
+
+  const existingUser = users.find((user) => user.email === ADMIN_EMAIL);
+
+  if (existingUser) {
+    if (existingUser.role !== "admin") {
+      throw new Error("Admin email is already registered as a regular user.");
+    }
+    return;
+  }
+
+  const hashedPassword = await bcrypt.hash(ADMIN_PASSWORD, 10);
+
+  users.push({
+    id: users.length + 1,
+    name: ADMIN_NAME,
+    email: ADMIN_EMAIL,
+    password: hashedPassword,
+    role: "admin",
+  });
+
+  console.log("Admin account initialized.");
+};
+
+module.exports = { registerUser, loginUser, seedAdmin };
