@@ -4,10 +4,12 @@ require("dotenv").config();
 const errorHandler = require("./middleware/errorHandler");
 const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
+const logger = require("./middleware/logger");
 
 const app = express();
 
 app.use(express.json());
+app.use(logger);
 
 app.get("/", (req, res) => {
   res.status(200).json({
