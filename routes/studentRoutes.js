@@ -12,8 +12,10 @@ const {
 
 const authMiddleware = require("../middleware/authMiddleware");
 const authorizeRole = require("../middleware/roleMiddleware");
-const validateStudent = require("../middleware/validateStudent");
-
+const {
+  validateStudent,
+  validateStudentUpdate,
+} = require("../middleware/validateStudent");
 const router = express.Router();
 
 router.get("/", authMiddleware, (req, res, next) => {
@@ -46,6 +48,7 @@ router.patch(
   "/:id",
   authMiddleware,
   authorizeRole("admin"),
+  validateStudentUpdate,
   updateStudentFields,
 );
 router.delete("/:id", authMiddleware, authorizeRole("admin"), removeStudent);
